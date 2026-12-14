@@ -53,6 +53,19 @@ closeResultBtn.addEventListener('click', function () {
   modal.classList.remove('form-modal--active');
 });
 
+const restoreForm = () => {
+  const localForm = JSON.parse(localStorage.getItem('it-hub-form'));
+  if (localForm) {
+    document.querySelector('#family').value = localForm.family
+    document.querySelector('#name').value = localForm.name
+    document.querySelector('#phone').value = localForm.phone
+    document.querySelector('#mail').value = localForm.mail
+    document.querySelector('#description').value = localForm.description
+  }
+}
+
+restoreForm()
+
 form.addEventListener('submit', function (e) {
   e.preventDefault();
 
@@ -83,6 +96,8 @@ form.addEventListener('submit', function (e) {
       : 'Не выбрано'
   };
 
+  localStorage.setItem('it-hub-form', JSON.stringify(values));
+
   resultValues.forEach(function (item) {
     const key = item.dataset.result;
     item.textContent = values[key] || 'Не указано';
@@ -94,6 +109,3 @@ form.addEventListener('submit', function (e) {
 agree.addEventListener('change', function () {
   agree.setCustomValidity('');
 });
-
-
-
